@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.18.0/stablebar.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.19.0/stablebar.schema.json",
   "bar": {
     "offset": 0,
     "belowMenuBar": false,
@@ -177,15 +177,31 @@
     {
       "format": "EEE d MMM  HH:mm",
       "id": "clock",
-      "onClick": "open -a Calendar",
       "position": "right",
-      "type": "clock"
+      "type": "clock",
+      "details": true
     },
     {
       "id": "widget-6f7392b2",
       "position": "notchRight",
       "type": "privacy",
       "hideWhenIdle": true
+    },
+    {
+      "id": "widget-4f852161",
+      "position": "left",
+      "type": "quickToggles",
+      "display": "all",
+      "tiles": [
+        "wifi",
+        "bluetooth",
+        "network",
+        "keepAwake",
+        "lockScreen",
+        "screenshot",
+        "colorPicker",
+        "hiddenFiles"
+      ]
     }
   ],
   "packages": [
@@ -239,7 +255,10 @@
     "amphetamine": {
       "enabled": true,
       "position": "left",
-      "display": "all"
+      "display": [
+        "monitor",
+        "vertical"
+      ]
     }
   },
   "workspaceSource": "aerospace",
@@ -250,7 +269,7 @@
         "left": ["apple", "workspaces", "app-menu"],
         "notchLeft": [],
         "notchRight": ["widget-6f7392b2"],
-        "right": ["amphetamine","meeting","battery","widget-58701978","clock"]
+        "right": ["meeting","battery","widget-58701978","clock","widget-4f852161"]
       }
     },
     "monitor": {
@@ -265,6 +284,18 @@
   },
   "modeAliases": {
     "service": "service"
+  },
+  "providers": {
+    "calendar": {
+      "calendars": [
+        "Личный",
+        "Работа",
+        "Семейный",
+        "Спорт"
+      ],
+      "type": "calendar",
+      "todayOnly": true
+    }
   },
   "theme": {
     "id": "macos-like-round",

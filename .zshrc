@@ -351,6 +351,7 @@ alias tshael="tsh17 kube login k8s.antifraud-el && kubectl config set-context --
 
 alias tshxca="tsh17 kube login k8s.tns-ml-platform-xc-a && kubectl config set-context --current --namespace=moderation"
 alias tshxsa="tsh17 kube login k8s.tns-ml-platform-xs-a && kubectl config set-context --current --namespace=moderation"
+alias tshdoa="tsh17 kube login k8s.tns-ml-platform-do-a && kubectl config set-context --current --namespace=moderation"
 
 podlogs() {
     kubectl -n moderation logs $@

@@ -19,6 +19,7 @@ local ENSURE_INSTALLED_FTS = {
   'markdown',
   'markdown_inline',
   'bash',
+  'zsh',
   'tsx',
   'css',
   'html',
@@ -77,5 +78,13 @@ return {
         end
       end,
     })
+
+    vim.api.nvim_create_user_command('TreesitterReinstallAll', function()
+      local available = require('nvim-treesitter').get_available()
+      local installed = vim.tbl_filter(function(lang)
+        return vim.list_contains(available, lang)
+      end, require('nvim-treesitter').get_installed())
+      require('nvim-treesitter').install(installed, { generate = true, summary = true, force = true })
+    end, { desc = 'Force-reinstall all treesitter parsers' })
   end,
 }

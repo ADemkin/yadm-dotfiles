@@ -141,7 +141,7 @@ vim.keymap.set('n', '<leader>i', ':Inspect<CR>', opts)
 vim.keymap.set('n', '<leader>hi', function()
   local pos = vim.api.nvim_win_get_cursor(0)
   local line, col = pos[1] - 1, pos[2] -- Treesitter uses 0-index
-  local captures = vim.treesitter.get_captures_at_pos(0, line, col)
+  local captures = vim.treesitter.get_captures(0, { line, col })
 
   if #captures > 0 then
     print('Treesitter captures: ' .. vim.inspect(captures))
@@ -153,3 +153,8 @@ vim.keymap.set('n', '<leader>hi', function()
 end, { desc = 'Show highlight group under cursor' })
 
 vim.keymap.set('n', 'YY', 'mzggyG`z', opts)
+
+local multicursor_namespace = vim.api.nvim_create_namespace('nvim.multicursor')
+vim.keymap.set('n', '<C-Q>', function()
+  vim.api.nvim_buf_clear_namespace(0, multicursor_namespace, 0, -1)
+end, opts)

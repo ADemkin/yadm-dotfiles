@@ -1,1 +1,3 @@
-vim.bo.filetype = 'jinja'
+vim.filetype.add({
+  extension = { html = 'jinja' },
+})

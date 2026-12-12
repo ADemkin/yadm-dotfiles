@@ -172,18 +172,18 @@ mov2gif() {
 }
 
 # Colorized man pages: http://boredzo.org/blog/archives/2016-08-15/colorized-man-pages-understood-and-customized
-LESS_TERMCAP_mb=$(printf "\e[1;31m") \
-LESS_TERMCAP_md=$(printf "\e[1;31m") \
-LESS_TERMCAP_me=$(printf "\e[0m") \
-LESS_TERMCAP_se=$(printf "\e[0m") \
-LESS_TERMCAP_so=$(printf "\e[1;44;33m") \
-LESS_TERMCAP_ue=$(printf "\e[0m") \
-LESS_TERMCAP_us=$(printf "\e[1;32m") \
+# LESS_TERMCAP_mb=$(printf "\e[1;31m") \
+# LESS_TERMCAP_md=$(printf "\e[1;31m") \
+# LESS_TERMCAP_me=$(printf "\e[0m") \
+# LESS_TERMCAP_se=$(printf "\e[0m") \
+# LESS_TERMCAP_so=$(printf "\e[1;44;33m") \
+# LESS_TERMCAP_ue=$(printf "\e[0m") \
+# LESS_TERMCAP_us=$(printf "\e[1;32m") \
 
 # ls colors
-export CLICOLOR=1
-export LSCOLORS="BxGxcxdxCxegDxabagacad"
-export LS_COLORS="BxGxcxdxCxegDxabagacad"
+# export CLICOLOR=1
+# export LSCOLORS="BxGxcxdxCxegDxabagacad"
+# export LS_COLORS="BxGxcxdxCxegDxabagacad"
 
 
 # bat as manpager
@@ -364,6 +364,10 @@ podlogs() {
 
 
 # source $(brew --prefix)/opt/zinit/zinit.zsh
+
+# fzf-tab
+# source "$(brew --prefix)/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh"
+
 
 # export UV_OFFLINE=1
 
